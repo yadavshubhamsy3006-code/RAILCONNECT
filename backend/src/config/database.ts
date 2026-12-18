@@ -20,6 +20,9 @@ export function getPool(): Pool {
       idleTimeout: 60000,
       queueLimit: 0,
       connectTimeout: env.DB_CONNECT_TIMEOUT_MS,
+      ssl: {
+    rejectUnauthorized: false
+},
       enableKeepAlive: true,
       keepAliveInitialDelay: 10000,
       multipleStatements: false,

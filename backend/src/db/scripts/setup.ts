@@ -16,13 +16,16 @@ export async function runSetup(): Promise<void> {
   const dbName = assertSafeIdentifier(env.DB_NAME, 'DB_NAME');
   const appUser = env.DB_USER;
 
-  const conn = await mysql.createConnection({
-    host: env.DB_HOST,
-    port: env.DB_PORT,
-    user: adminUser,
-    password: adminPassword,
-    ...( { allowPublicKeyRetrieval: true } as Record<string, unknown> ),
-  });
+const conn = await mysql.createConnection({
+  host: env.DB_HOST,
+  port: env.DB_PORT,
+  user: adminUser,
+  password: adminPassword,
+  ssl: {
+    rejectUnauthorized: false,
+  },
+  ...({ allowPublicKeyRetrieval: true } as Record<string, unknown>),
+});
 
   try {
     await conn.query(

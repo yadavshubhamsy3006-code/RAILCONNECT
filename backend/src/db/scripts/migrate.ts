@@ -12,6 +12,9 @@ export async function runMigrations(): Promise<void> {
     user: env.DB_ADMIN_USER || env.DB_USER,
     password: env.DB_ADMIN_PASSWORD ?? env.DB_PASSWORD,
     database: env.DB_NAME,
+    ssl:{
+      rejectUnauthorized:false ,
+    },
     multipleStatements: false,
     ...( { allowPublicKeyRetrieval: true } as Record<string, unknown> ),
   });
